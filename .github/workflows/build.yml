@@ -1,0 +1,32 @@
+
+name: Android APK Olustur
+
+on:
+  push:
+    branches: [ main ]
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    step
+      - uses: actions/
+
+      - name: JDK 17 Kurulumu
+        uses: actions/setup-java@v4
+        with:
+          java-version: '17'
+          distribution: 'temurin'
+
+      - name: Gradle Yetkisi Ver
+        run: chmod +x gradlew || true
+
+      - name: Debug APK Derle
+        run: gradle assembleDebug
+
+      - name: APK Dosyasini Yukle
+        uses: actions/upload-artifact@v4
+        with:
+          name: OyunCeviri-APK
+          path: app/build/outputs/apk/debug/app-debug.apk
+
